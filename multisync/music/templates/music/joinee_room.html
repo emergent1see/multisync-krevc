@@ -1,0 +1,24 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Room {{ room_code }} - Joinee</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen">
+  <div class="bg-white p-6 rounded shadow max-w-md w-full">
+    <h2 class="text-xl font-bold mb-4">Room {{ room_code }}</h2>
+    <p>Song: <span id="song-title">No song loaded</span></p>
+    <audio id="audio-player" controls class="w-full mt-3"></audio>
+  </div>
+
+  <script>
+    window.MULTISYNC = {
+      roomCode: '{{ room_code }}',
+      isHost: false
+    };
+  </script>
+  <script src="{% static 'music/js/room.js' %}"></script>
+</body>
+</html>

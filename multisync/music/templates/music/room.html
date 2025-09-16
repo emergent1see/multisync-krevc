@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Room {{ room_code }}</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    #player-container button { transition: all 0.2s; }
+    #player-container button:hover { transform: scale(1.1); }
+    #seekBar { width: 100%; }
+  </style>
+</head>
+<body class="bg-gray-50">
+  <div class="max-w-xl mx-auto p-4">
+    <div class="bg-white p-4 rounded shadow">
+      <div class="flex justify-between items-center mb-3">
+        <div>
+          <h2 class="text-xl font-bold">Room Code</h2>
+          <div id="room-code" class="text-lg font-mono">{{ room_code }}</div>
+        </div>
+        <img src="data:image/png;base64,{{ qr_b64 }}" alt="QR" class="w-28 h-28 rounded"/>
+      </div>
+
+      <div id="player-container" class="bg-gray-100 p-4 rounded">
+        <div id="song-title" class="font-semibold mb-2">No song loaded</div>
+        <audio id="audio-player"></audio>
+
+        <div class="flex flex-wrap gap-2 my-2">
+          <button id="playBtn" class="px-3 py-2 bg-green-600 text-white rounded">▶️ Play</button>
+          <button id="pauseBtn" class="px-3 py-2 bg-yellow-500 text-white rounded">⏸ Pause</button>
+          <button id="stopBtn" class="px-3 py-2 bg-red-600 text-white rounded">⏹ Stop</button>
+          <button id="rewindBtn" class="px-3 py-2 bg-blue-500 text-white rounded">⏪ 10s</button>
+          <button id="forwardBtn" class="px-3 py-2 bg-blue-500 text-white rounded">⏩ 10s</button>
+        </div>
+
+        <input type="range" id="seekBar" min="0" value="0" step="0.1" class="my-2">
+        <input type="range" id="volumeBar" min="0" max="1" step="0.01" value="1" class="my-2 w-full">
+
+        <div class="flex gap-2 mt-3">
+          <input id="fileInput" type="file" accept="audio/*" class="flex-1 p-2 border rounded">
+          <button id="uploadBtn" class="px-3 py-2 bg-blue-600 text-white rounded">Upload & Load</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.MULTISYNC = { roomCode: '{{ room_code }}', isHost: true };
+  </script>
+  <script src="{% static 'music/js/room.js' %}"></script>
+</body>
+</html>
